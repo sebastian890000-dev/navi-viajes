@@ -5,16 +5,16 @@
   "use strict";
 
   const TRIP_NAMES = {
-    rvn: "Rovaniemi, Laponia",
-    vie: "Viena y sus mercados",
-    prg: "Praga mágica",
-    sxb: "Estrasburgo y Alsacia",
-    tos: "Tromsø ártico",
-    kef: "Islandia en invierno",
-    jfk: "Nochevieja en Nueva York",
-    lhr: "Londres, fin de año",
-    lpa: "Gran Canaria al sol",
-    cun: "Cancún todo incluido",
+    mde: "Medellín y sus alumbrados",
+    poa: "Gramado, Natal Luz",
+    cuz: "Cusco y el Santurantikuy",
+    ush: "Ushuaia, el fin del mundo",
+    fte: "Patagonia: El Calafate",
+    cjc: "San Pedro de Atacama",
+    gig: "Año Nuevo en Copacabana",
+    scl: "Año Nuevo en Valparaíso",
+    ctg: "Cartagena de Indias",
+    mvd: "Punta del Este",
   };
 
   const form = document.getElementById("contact-form");
