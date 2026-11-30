@@ -1,0 +1,222 @@
+/* ==========================================================
+   Navi Viajes — catálogo de viajes (pases de abordar)
+   ========================================================== */
+.catalog { padding: 48px 0 96px; }
+.catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ---------- Barra de filtros ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: 500 0.95rem var(--font-body);
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #cfd9e3;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.chip:hover { border-color: var(--pine); }
+.chip[aria-pressed="true"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: #fff;
+}
+.sort { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; color: var(--muted); }
+.sort select {
+  font: 500 0.95rem var(--font-body);
+  padding: 8px 12px;
+  border-radius: var(--radius-s);
+  border: 1.5px solid #cfd9e3;
+  background: #fff;
+  color: var(--ink);
+}
+.result-count { color: var(--muted); margin: 20px 0 16px; font-size: 0.95rem; }
+
+/* ---------- Pase de abordar ---------- */
+.passes { display: grid; gap: 18px; }
+
+.pass {
+  --accent: var(--pine);
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  background: #fff;
+  border-radius: var(--radius-m);
+  box-shadow: 0 1px 0 #dfe6ee, 0 10px 24px -12px rgba(15, 27, 45, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+.pass[data-tipo="mercados"] { --accent: var(--berry); }
+.pass[data-tipo="nieve"] { --accent: #2a6fb0; }
+.pass[data-tipo="ciudad"] { --accent: #5a3fa0; }
+.pass[data-tipo="sol"] { --accent: #d9822b; }
+
+.pass::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 6px;
+  background: var(--accent);
+}
+
+.pass-main { padding: 22px 26px 22px 32px; }
+.pass-route {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.iata {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--night);
+}
+.route-line {
+  flex: 1;
+  max-width: 120px;
+  height: 0;
+  border-top: 2px dashed #c3cfdb;
+  position: relative;
+}
+.route-line svg {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  width: 20px;
+  height: 20px;
+  transform: translateX(-50%);
+  color: var(--accent);
+  background: #fff;
+}
+.pass h3 { margin: 6px 0 4px; font-size: 1.35rem; }
+.pass-desc { color: var(--muted); font-size: 0.98rem; margin-bottom: 14px; }
+.pass-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.pass-meta div { display: flex; flex-direction: column; }
+.pass-meta dt { color: var(--muted); font-size: 0.8rem; }
+.pass-meta dd { margin: 0; font-weight: 600; }
+
+/* Talón con perforación */
+.pass-stub {
+  border-left: 2px dashed #dbe3eb;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  background: linear-gradient(180deg, #fff, #f7f9fc);
+}
+.pass-stub::before,
+.pass-stub::after {
+  content: "";
+  position: absolute;
+  left: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--snow);
+}
+.pass-stub::before { top: -10px; }
+.pass-stub::after { bottom: -10px; }
+
+.price-from { font-size: 0.8rem; color: var(--muted); }
+.price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--night);
+}
+.seats { font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+.seats.is-low { color: var(--berry); }
+
+.add-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 0.8em 1em;
+  background: var(--night);
+  color: #fff;
+}
+.add-btn:hover { background: var(--night-2); }
+.add-btn[aria-pressed="true"] { background: var(--pine); }
+
+/* ---------- Panel “Mi viaje” ---------- */
+.trip-panel {
+  position: sticky;
+  top: 92px;
+  background: var(--night);
+  color: var(--snow);
+  border-radius: var(--radius-l);
+  padding: 28px;
+}
+.trip-panel h2 { font-size: 1.7rem; }
+.trip-empty { color: var(--frost); font-size: 0.95rem; margin: 0; }
+.trip-list { list-style: none; margin: 0; padding: 0; }
+.trip-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(159, 183, 204, 0.18);
+  font-size: 0.95rem;
+}
+.trip-list .remove {
+  background: none;
+  border: 0;
+  color: var(--frost);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.trip-list .remove:hover { color: #ff8fa3; }
+.trip-item-name { flex: 1; }
+.trip-item-price { font-weight: 600; white-space: nowrap; }
+.trip-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 18px 0;
+}
+.trip-total strong { font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; color: var(--gold); }
+.trip-cta { width: 100%; justify-content: center; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .catalog-grid { grid-template-columns: 1fr; }
+  .trip-panel { position: static; order: -1; }
+}
+@media (max-width: 600px) {
+  .pass { grid-template-columns: 1fr; }
+  .pass-stub {
+    border-left: 0;
+    border-top: 2px dashed #dbe3eb;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .pass-stub::before, .pass-stub::after { display: none; }
+  .add-btn { width: auto; margin-left: auto; }
+  .pass-main { padding: 20px 20px 18px 26px; }
+}
