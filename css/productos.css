@@ -220,3 +220,61 @@
   .add-btn { width: auto; margin-left: auto; }
   .pass-main { padding: 20px 20px 18px 26px; }
 }
+
+/* ---------- Código de barras ---------- */
+.barcode {
+  display: block;
+  width: 100%;
+  height: 34px;
+  border-radius: 2px;
+  opacity: 0.85;
+}
+
+/* ---------- Sello de reservado ---------- */
+.stamp {
+  position: absolute;
+  right: 220px;
+  top: 18px;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px;
+  border: 3px double var(--berry);
+  border-radius: 10px;
+  color: var(--berry);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1;
+  transform: rotate(-12deg);
+  opacity: 0.85;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgba(0, 0, 0, 0.6) 61%, #000 75%);
+          mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgba(0, 0, 0, 0.6) 61%, #000 75%);
+}
+.stamp small {
+  font: 600 0.7rem var(--font-body);
+  margin-top: 4px;
+}
+.pass.is-booked .stamp { display: flex; }
+.pass.is-stamping .stamp { animation: stamp-in 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.pass.is-stamping { animation: thud 0.35s 0.2s ease-out; }
+@keyframes stamp-in {
+  0% { transform: rotate(-30deg) scale(2.4); opacity: 0; }
+  60% { opacity: 0.9; }
+  100% { transform: rotate(-12deg) scale(1); opacity: 0.85; }
+}
+@keyframes thud {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(3px); }
+}
+
+/* Avión que recorre la ruta al pasar el ratón */
+.route-line svg { transition: left 0.8s ease; }
+.pass:hover .route-line svg { left: 85%; }
+
+@media (max-width: 600px) {
+  .stamp { right: 16px; top: 14px; font-size: 1.1rem; }
+  .barcode { width: 120px; height: 28px; }
+}
