@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Viajes de Navidad · Navi Viajes</title>
-  <meta name="description" content="Catálogo de viajes de Navidad: mercados, nieve, Nochevieja y destinos de sol.">
+  <meta name="description" content="Viajes de Navidad por Sudamérica: alumbrados, Patagonia, Año Nuevo y playas.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
@@ -37,8 +37,8 @@
     <section class="page-hero">
       <canvas class="snow-canvas" aria-hidden="true"></canvas>
       <div class="wrap">
-        <h1>Viajes de Navidad con vuelo y hotel</h1>
-        <p>Salidas entre el 5 de diciembre y el 6 de enero. Precio por persona en habitación doble.</p>
+        <h1>Navidad por Sudamérica con vuelo y hotel</h1>
+        <p>Salidas desde Santa Cruz y La Paz en diciembre. Precio por persona en habitación doble, en dólares y en bolivianos (1 US$ = 12,09 Bs).</p>
       </div>
     </section>
 
@@ -48,10 +48,10 @@
           <div class="toolbar">
             <div class="filters" role="group" aria-label="Filtrar por tipo de viaje">
               <button class="chip" data-filter="todos" aria-pressed="true">Todos</button>
-              <button class="chip" data-filter="mercados" aria-pressed="false">Mercados</button>
-              <button class="chip" data-filter="nieve" aria-pressed="false">Nieve y auroras</button>
-              <button class="chip" data-filter="ciudad" aria-pressed="false">Nochevieja</button>
-              <button class="chip" data-filter="sol" aria-pressed="false">Con sol</button>
+              <button class="chip" data-filter="luces" aria-pressed="false">Luces y ferias</button>
+              <button class="chip" data-filter="aventura" aria-pressed="false">Glaciares y desiertos</button>
+              <button class="chip" data-filter="anonuevo" aria-pressed="false">Año Nuevo</button>
+              <button class="chip" data-filter="playa" aria-pressed="false">Playa</button>
             </div>
             <label class="sort">
               <span>Ordenar</span>
@@ -72,8 +72,9 @@
           <p class="trip-empty" id="trip-empty">Aún no has añadido ningún viaje. Pulsa “Añadir” en el que te guste.</p>
           <div class="trip-total" id="trip-total" hidden>
             <span>Total por persona</span>
-            <strong id="trip-sum">0 €</strong>
+            <span class="trip-sums"><strong id="trip-sum">US$ 0</strong><small id="trip-sum-bob">Bs 0</small></span>
           </div>
+          <p class="tc-note">Tipo de cambio: 1 US$ = 12,09 Bs</p>
           <a class="btn btn-primary trip-cta" id="trip-cta" href="contacto.html" hidden>Pedir presupuesto</a>
         </aside>
       </div>
@@ -91,8 +92,8 @@
           <h4>Explorar</h4>
           <ul>
             <li><a href="productos.html">Todos los viajes</a></li>
-            <li><a href="productos.html?tipo=mercados">Mercados navideños</a></li>
-            <li><a href="productos.html?tipo=nieve">Nieve y auroras</a></li>
+            <li><a href="productos.html?tipo=luces">Luces y ferias</a></li>
+            <li><a href="productos.html?tipo=aventura">Glaciares y desiertos</a></li>
           </ul>
         </div>
         <div>
