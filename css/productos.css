@@ -58,10 +58,10 @@
   position: relative;
   overflow: hidden;
 }
-.pass[data-tipo="mercados"] { --accent: var(--berry); }
-.pass[data-tipo="nieve"] { --accent: #2a6fb0; }
-.pass[data-tipo="ciudad"] { --accent: #5a3fa0; }
-.pass[data-tipo="sol"] { --accent: #d9822b; }
+.pass[data-tipo="luces"] { --accent: var(--berry); }
+.pass[data-tipo="aventura"] { --accent: #2a6fb0; }
+.pass[data-tipo="anonuevo"] { --accent: #5a3fa0; }
+.pass[data-tipo="playa"] { --accent: #d9822b; }
 
 .pass::before {
   content: "";
@@ -278,3 +278,11 @@
   .stamp { right: 16px; top: 14px; font-size: 1.1rem; }
   .barcode { width: 120px; height: 28px; }
 }
+
+/* ---------- Precio en dos monedas ---------- */
+.price-bob { font-size: 0.9rem; font-weight: 600; color: var(--muted); margin-top: 4px; }
+.trip-item-price { text-align: right; }
+.trip-item-price small { display: block; font-weight: 500; color: var(--frost); font-size: 0.8rem; }
+.trip-sums { display: flex; flex-direction: column; align-items: flex-end; }
+.trip-sums small { color: var(--frost); font-weight: 600; font-size: 0.95rem; }
+.tc-note { color: var(--frost); font-size: 0.8rem; margin: 0 0 14px; }

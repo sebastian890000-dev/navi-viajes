@@ -4,22 +4,26 @@
 (function () {
   "use strict";
 
+  // Precios por persona en dólares (USD). Salidas desde Santa Cruz (VVI) y La Paz (LPB).
   const TRIPS = [
-    { id: "rvn", from: "MAD", to: "RVN", name: "Rovaniemi, Laponia", tipo: "nieve", desc: "Aldea de Papá Noel, trineo de huskies y caza de auroras con guía.", date: "2026-12-18", nights: 4, price: 1290, seats: 3 },
-    { id: "vie", from: "MAD", to: "VIE", name: "Viena y sus mercados", tipo: "mercados", desc: "Rathausplatz, Schönbrunn y concierto de valses en el Kursalon.", date: "2026-12-05", nights: 3, price: 640, seats: 14 },
-    { id: "prg", from: "BCN", to: "PRG", name: "Praga mágica", tipo: "mercados", desc: "Plaza de la Ciudad Vieja, castillo iluminado y cena bohemia.", date: "2026-12-06", nights: 3, price: 520, seats: 9 },
-    { id: "sxb", from: "MAD", to: "SXB", name: "Estrasburgo y Alsacia", tipo: "mercados", desc: "La capital de la Navidad y los pueblos de Colmar y Riquewihr.", date: "2026-12-11", nights: 4, price: 780, seats: 2 },
-    { id: "tos", from: "MAD", to: "TOS", name: "Tromsø ártico", tipo: "nieve", desc: "Fiordos, avistamiento de ballenas y noche en cabaña de cristal.", date: "2026-12-26", nights: 5, price: 1680, seats: 6 },
-    { id: "kef", from: "BCN", to: "KEF", name: "Islandia en invierno", tipo: "nieve", desc: "Círculo Dorado, Laguna Azul y auroras desde el jeep.", date: "2026-12-27", nights: 5, price: 1450, seats: 8 },
-    { id: "jfk", from: "MAD", to: "JFK", name: "Nochevieja en Nueva York", tipo: "ciudad", desc: "Rockefeller Center, patinaje en Central Park y la bola de Times Square.", date: "2026-12-29", nights: 5, price: 1890, seats: 4 },
-    { id: "lhr", from: "MAD", to: "LHR", name: "Londres, fin de año", tipo: "ciudad", desc: "Winter Wonderland, musical en el West End y fuegos sobre el Támesis.", date: "2026-12-30", nights: 3, price: 890, seats: 11 },
-    { id: "lpa", from: "MAD", to: "LPA", name: "Gran Canaria al sol", tipo: "sol", desc: "Belén de arena en Las Canteras y cena de Nochebuena junto al mar.", date: "2026-12-22", nights: 5, price: 590, seats: 20 },
-    { id: "cun", from: "MAD", to: "CUN", name: "Cancún todo incluido", tipo: "sol", desc: "Riviera Maya, cenotes y Navidad caribeña en resort frente al mar.", date: "2026-12-20", nights: 7, price: 1540, seats: 5 },
+    { id: "mde", from: "VVI", to: "MDE", name: "Medellín y sus alumbrados", tipo: "luces", desc: "Millones de luces sobre el río Medellín, la Comuna 13 y el Pueblito Paisa de noche.", date: "2026-12-12", nights: 4, price: 890, seats: 9 },
+    { id: "poa", from: "VVI", to: "POA", name: "Gramado, Natal Luz", tipo: "luces", desc: "El festival de Navidad más grande de Brasil: desfiles, Lago Negro iluminado y chocolate artesanal.", date: "2026-12-18", nights: 5, price: 1150, seats: 3 },
+    { id: "cuz", from: "LPB", to: "CUZ", name: "Cusco y el Santurantikuy", tipo: "luces", desc: "La feria navideña de la Plaza de Armas el 24, chocolatada andina y Machu Picchu.", date: "2026-12-22", nights: 4, price: 620, seats: 12 },
+    { id: "ush", from: "VVI", to: "USH", name: "Ushuaia, el fin del mundo", tipo: "aventura", desc: "Canal Beagle, Parque Nacional Tierra del Fuego y pingüinos en la Isla Martillo.", date: "2026-12-26", nights: 5, price: 1480, seats: 6 },
+    { id: "fte", from: "VVI", to: "FTE", name: "Patagonia: El Calafate", tipo: "aventura", desc: "Glaciar Perito Moreno, navegación entre témpanos y cordero patagónico.", date: "2026-12-27", nights: 5, price: 1390, seats: 8 },
+    { id: "cjc", from: "LPB", to: "CJC", name: "San Pedro de Atacama", tipo: "aventura", desc: "Valle de la Luna, géiseres del Tatio y noche de estrellas en el desierto más seco del mundo.", date: "2026-12-19", nights: 4, price: 840, seats: 4 },
+    { id: "gig", from: "VVI", to: "GIG", name: "Año Nuevo en Copacabana", tipo: "anonuevo", desc: "Vístete de blanco, salta siete olas y mira los fuegos desde la arena.", date: "2026-12-29", nights: 5, price: 1290, seats: 4 },
+    { id: "scl", from: "VVI", to: "SCL", name: "Año Nuevo en Valparaíso", tipo: "anonuevo", desc: "El gran show de fuegos sobre la bahía desde los cerros, con día de playa en Viña del Mar.", date: "2026-12-29", nights: 4, price: 980, seats: 11 },
+    { id: "ctg", from: "VVI", to: "CTG", name: "Cartagena de Indias", tipo: "playa", desc: "Navidad en la ciudad amurallada, Islas del Rosario y cenas frente al Caribe.", date: "2026-12-20", nights: 6, price: 1190, seats: 5 },
+    { id: "mvd", from: "VVI", to: "MVD", name: "Punta del Este", tipo: "playa", desc: "Nochebuena junto a Playa Brava, atardecer en Casapueblo y paseo a José Ignacio.", date: "2026-12-23", nights: 5, price: 1050, seats: 20 },
   ];
 
   const STORE_KEY = "navi-mi-viaje";
-  const fmt = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
-  const fmtDate = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short" });
+  const TC = 12.09; // tipo de cambio: 1 USD = 12,09 Bs
+  const miles = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const usd = (n) => "US$ " + miles(n);
+  const bob = (n) => "Bs " + miles(n * TC);
+  const fmtDate = new Intl.DateTimeFormat("es-BO", { day: "numeric", month: "short" });
 
   const passesEl = document.getElementById("passes");
   const countEl = document.getElementById("result-count");
@@ -88,7 +92,8 @@
         <div class="pass-stub">
           <div>
             <div class="price-from">desde</div>
-            <div class="price">${fmt.format(t.price)}</div>
+            <div class="price">${usd(t.price)}</div>
+            <div class="price-bob">${bob(t.price)}</div>
           </div>
           <span class="seats${low ? " is-low" : ""}">${low ? `Quedan ${t.seats} plazas` : `${t.seats} plazas libres`}</span>
           <span class="barcode" style="background:${barcode(t.id)}" aria-hidden="true"></span>
@@ -124,7 +129,7 @@
         (t) => `
         <li>
           <span class="trip-item-name">${t.name}</span>
-          <span class="trip-item-price">${fmt.format(t.price)}</span>
+          <span class="trip-item-price">${usd(t.price)}<small>${bob(t.price)}</small></span>
           <button class="remove" data-remove="${t.id}" aria-label="Quitar ${t.name}">×</button>
         </li>`
       )
@@ -134,7 +139,9 @@
     empty.hidden = has;
     total.hidden = !has;
     cta.hidden = !has;
-    document.getElementById("trip-sum").textContent = fmt.format(items.reduce((s, t) => s + t.price, 0));
+    const sum = items.reduce((s, t) => s + t.price, 0);
+    document.getElementById("trip-sum").textContent = usd(sum);
+    document.getElementById("trip-sum-bob").textContent = bob(sum);
     if (has) cta.href = "contacto.html?viajes=" + encodeURIComponent(items.map((t) => t.id).join(","));
   }
 
