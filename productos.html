@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viajes de Navidad · Navi Viajes</title>
+  <meta name="description" content="Catálogo de viajes de Navidad: mercados, nieve, Nochevieja y destinos de sol.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/productos.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#e8b54a" stroke-width="2" stroke-linecap="round" fill="none"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13"/><path d="M12.5 5.5 16 8l3.5-2.5M12.5 26.5 16 24l3.5 2.5"/></g></svg>
+        Navi Viajes
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="menu" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="productos.html" aria-current="page">Viajes</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="page-hero">
+      <canvas class="snow-canvas" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <h1>Viajes de Navidad con vuelo y hotel</h1>
+        <p>Salidas entre el 5 de diciembre y el 6 de enero. Precio por persona en habitación doble.</p>
+      </div>
+    </section>
+
+    <section class="catalog">
+      <div class="wrap catalog-grid">
+        <div class="catalog-main">
+          <div class="toolbar">
+            <div class="filters" role="group" aria-label="Filtrar por tipo de viaje">
+              <button class="chip" data-filter="todos" aria-pressed="true">Todos</button>
+              <button class="chip" data-filter="mercados" aria-pressed="false">Mercados</button>
+              <button class="chip" data-filter="nieve" aria-pressed="false">Nieve y auroras</button>
+              <button class="chip" data-filter="ciudad" aria-pressed="false">Nochevieja</button>
+              <button class="chip" data-filter="sol" aria-pressed="false">Con sol</button>
+            </div>
+            <label class="sort">
+              <span>Ordenar</span>
+              <select id="sort">
+                <option value="fecha">Por fecha de salida</option>
+                <option value="precio-asc">Precio: de menor a mayor</option>
+                <option value="precio-desc">Precio: de mayor a menor</option>
+              </select>
+            </label>
+          </div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+          <div class="passes" id="passes"></div>
+        </div>
+
+        <aside class="trip-panel" aria-labelledby="panel-titulo">
+          <h2 id="panel-titulo">Mi viaje</h2>
+          <ul class="trip-list" id="trip-list"></ul>
+          <p class="trip-empty" id="trip-empty">Aún no has añadido ningún viaje. Pulsa “Añadir” en el que te guste.</p>
+          <div class="trip-total" id="trip-total" hidden>
+            <span>Total por persona</span>
+            <strong id="trip-sum">0 €</strong>
+          </div>
+          <a class="btn btn-primary trip-cta" id="trip-cta" href="contacto.html" hidden>Pedir presupuesto</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">Navi Viajes</a>
+          <p>Viajes de Navidad organizados de principio a fin desde 2012.</p>
+        </div>
+        <div>
+          <h4>Explorar</h4>
+          <ul>
+            <li><a href="productos.html">Todos los viajes</a></li>
+            <li><a href="productos.html?tipo=mercados">Mercados navideños</a></li>
+            <li><a href="productos.html?tipo=nieve">Nieve y auroras</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ayuda</h4>
+          <ul>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="contacto.html#faq">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span data-year></span> Navi Viajes. Proyecto de ejemplo.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/productos.js"></script>
+</body>
+</html>
