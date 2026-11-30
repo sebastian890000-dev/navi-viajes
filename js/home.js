@@ -5,15 +5,15 @@
   "use strict";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZÑÖ ";
+  const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZÑÁÉÍÓÚ ";
 
   const departures = [
-    { time: "07:40", dest: "ROVANIEMI", gate: "25", status: ["Últimas plazas", "last"] },
-    { time: "09:15", dest: "VIENA", gate: "12", status: ["Embarcando", "ok"] },
-    { time: "11:05", dest: "PRAGA", gate: "08", status: ["A tiempo", "ok"] },
-    { time: "13:30", dest: "TROMSØ", gate: "24", status: ["Nuevo", "new"] },
-    { time: "16:50", dest: "NUEVA YORK", gate: "31", status: ["A tiempo", "ok"] },
-    { time: "19:20", dest: "ESTRASBURGO", gate: "17", status: ["Últimas plazas", "last"] },
+    { time: "07:40", dest: "MEDELLÍN", gate: "25", status: ["Últimas plazas", "last"] },
+    { time: "09:15", dest: "CUSCO", gate: "12", status: ["Embarcando", "ok"] },
+    { time: "11:05", dest: "GRAMADO", gate: "08", status: ["A tiempo", "ok"] },
+    { time: "13:30", dest: "USHUAIA", gate: "24", status: ["Nuevo", "new"] },
+    { time: "16:50", dest: "RÍO DE JANEIRO", gate: "31", status: ["A tiempo", "ok"] },
+    { time: "19:20", dest: "CARTAGENA", gate: "17", status: ["Últimas plazas", "last"] },
   ];
 
   /* ---------- Tablero ---------- */
@@ -67,7 +67,7 @@
   function updateClock() {
     if (!clock) return;
     const now = new Date();
-    clock.textContent = now.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+    clock.textContent = now.toLocaleTimeString("es-BO", { hour: "2-digit", minute: "2-digit" });
   }
   updateClock();
   setInterval(updateClock, 15000);
@@ -115,29 +115,29 @@
 
   const STORE_KEY = "navi-adviento";
   const SURPRISES = {
-    1: ["Pasaporte al día", "Comprueba que tu pasaporte caduca al menos 6 meses después de volver. Para Nueva York también necesitas la ESTA."],
-    2: ["5 % en Viena", "Usa este código al pedir presupuesto para Viena.", "VIENA5"],
-    3: ["Capas, no abrigos", "En Laponia funciona mejor ropa térmica, forro polar y chaqueta que un abrigo enorme."],
-    4: ["Vino caliente con taza", "En los mercados alemanes pagas un depósito por la taza. Quédatela: es el mejor recuerdo."],
-    5: ["Traslado gratis", "Te regalamos el traslado al hotel en cualquier viaje de mercados.", "MERCADO25"],
-    6: ["Auroras: mira al norte", "Las mejores horas son entre las 22:00 y la 1:00. Apaga el flash y usa trípode."],
-    7: ["Maleta inteligente", "Deja un 20 % de la maleta vacía para los regalos de vuelta."],
-    8: ["Praga a pie", "El casco histórico se recorre andando. Lleva calzado con suela antideslizante."],
-    9: ["Cena de Nochebuena", "Reserva la cena del 24 con antelación: en Viena y Praga muchos restaurantes cierran."],
-    10: ["Noche extra gratis", "Añade una noche a tu viaje de Islandia sin coste.", "AURORA1"],
-    11: ["Batería y frío", "El frío vacía las baterías. Guarda el móvil en un bolsillo interior."],
-    12: ["Mercado tranquilo", "En Estrasburgo, el mercado de la Place du Marché-aux-Poissons tiene menos gente."],
-    13: ["Santa Lucía", "Si estás en el norte de Europa, busca las procesiones de luces de hoy."],
-    14: ["Seguro de viaje", "Con nieve hay retrasos. Un seguro con cancelación te ahorra disgustos."],
-    15: ["50 € de descuento", "En cualquier viaje de Nochevieja reservado esta semana.", "NOCHEVIEJA50"],
-    16: ["Moneda local", "En Praga se paga en coronas checas. Evita cambiar en el aeropuerto."],
-    17: ["Huskies felices", "En la excursión de trineo, los perros tiran mejor si no gritas. De verdad."],
-    18: ["Uvas preparadas", "En Londres y Nueva York no hay uvas de la suerte. Llévate las tuyas en lata."],
-    19: ["Fotos en la nieve", "Sube la exposición +1: la cámara tiende a dejar la nieve gris."],
-    20: ["Playa en Navidad", "En Canarias y Cancún el protector solar es tan necesario como el gorro de Papá Noel."],
-    21: ["Solsticio", "Hoy es la noche más larga del año: perfecta para ver auroras."],
-    22: ["Lotería de Navidad", "Si viajas hoy, el sorteo se puede seguir en directo desde el móvil."],
-    23: ["Check-in online", "Haz el check-in 24 horas antes: en estas fechas los mostradores se llenan."],
+    1: ["Documentos al día", "Para Perú, Colombia, Brasil, Argentina, Chile y Uruguay suele bastar la cédula de identidad vigente. Revisa que no venza durante el viaje."],
+    2: ["US$ 30 menos en Cusco", "Usa este código al pedir presupuesto para Cusco.", "CUSCO30"],
+    3: ["Altura sin sustos", "En Cusco y San Pedro de Atacama, el primer día camina despacio, toma mate de coca y mucha agua."],
+    4: ["Capas para la Patagonia", "En diciembre es verano, pero en el Perito Moreno el viento es frío. Lleva rompevientos y gorro."],
+    5: ["Traslado gratis", "Te regalamos el traslado aeropuerto-hotel en Medellín o Gramado.", "LUCES26"],
+    6: ["Alumbrados: ve de noche", "En Medellín las luces se encienden al anochecer. Entre semana hay menos gente que el fin de semana."],
+    7: ["Maleta inteligente", "Deja un 20 % de la maleta vacía para los regalos y el chocolate de Gramado."],
+    8: ["Protector solar siempre", "En el altiplano y en el desierto el sol quema más de lo que parece, aunque haga fresco."],
+    9: ["Reserva la cena del 24", "En Cartagena y Punta del Este los restaurantes frente al mar se llenan semanas antes."],
+    10: ["Noche extra gratis", "Añade una noche a tu viaje a El Calafate sin coste.", "GLACIAR1"],
+    11: ["Lleva dólares en billetes nuevos", "En Argentina y Brasil los cambian mejor si están limpios y sin roturas."],
+    12: ["Natal Luz en Gramado", "Compra con tiempo las entradas para el gran desfile: son lo primero que se agota."],
+    13: ["Cielos de Atacama", "Para ver estrellas, elige noches cerca de la luna nueva. Te ayudamos a cuadrar las fechas."],
+    14: ["Seguro de viaje", "Con vuelos llenos en diciembre hay cambios. Un seguro con cancelación te ahorra disgustos."],
+    15: ["US$ 50 de descuento", "En cualquier viaje de Año Nuevo reservado esta semana.", "ANONUEVO50"],
+    16: ["Moneda local", "En Perú se paga en soles, en Colombia en pesos colombianos y en Brasil en reales. Evita cambiar en el aeropuerto."],
+    17: ["Pingüinos en Ushuaia", "La Isla Martillo tiene cupos diarios limitados. Si te interesa, dínoslo al reservar."],
+    18: ["Ropa blanca para Río", "En Copacabana todo el mundo recibe el año vestido de blanco. Ponlo en la maleta."],
+    19: ["Fotos de luces", "Desactiva el flash y apóyate en una baranda: las fotos de los alumbrados salen mucho más nítidas."],
+    20: ["Playa en Navidad", "En Cartagena el agua está a 28 °C. Lleva sandalias y un gorro de Papá Noel para la foto."],
+    21: ["Día más largo", "Hoy es el solsticio de verano en el sur: en Ushuaia casi no oscurece."],
+    22: ["Siete olas", "En Río la tradición es saltar siete olas a medianoche y pedir un deseo por cada una."],
+    23: ["Check-in online", "Haz el check-in 24 horas antes: en estas fechas el aeropuerto de Viru Viru se llena."],
     24: ["¡Feliz Nochebuena!", "Gracias por viajar con nosotros. Tu próximo viaje lleva un 10 % de regalo.", "FELIZ2026"],
   };
 
