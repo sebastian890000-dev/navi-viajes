@@ -39,6 +39,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+[hidden] { display: none !important; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 

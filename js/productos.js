@@ -47,11 +47,30 @@
   const planeIcon =
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg>';
 
+  // Código de barras único para cada viaje a partir de su id
+  function barcode(id) {
+    let seed = [...id].reduce((s, c) => s * 31 + c.charCodeAt(0), 7);
+    const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+    let x = 0;
+    const stops = [];
+    while (x < 100) {
+      const bar = 1 + Math.floor(rand() * 3);
+      const gap = 1 + Math.floor(rand() * 2);
+      stops.push(`var(--night) ${x}% ${x + bar}%`, `transparent ${x + bar}% ${x + bar + gap}%`);
+      x += bar + gap;
+    }
+    return `linear-gradient(90deg, ${stops.join(", ")})`;
+  }
+
+  let justStamped = null;
+
   function passTemplate(t) {
     const added = state.selected.includes(t.id);
     const low = t.seats <= 4;
+    const stampClass = added ? (t.id === justStamped ? " is-booked is-stamping" : " is-booked") : "";
     return `
-      <article class="pass" data-tipo="${t.tipo}">
+      <article class="pass${stampClass}" data-tipo="${t.tipo}">
+        <div class="stamp" aria-hidden="true"><span>Reservado</span><small>${t.to} · dic 2026</small></div>
         <div class="pass-main">
           <div class="pass-route" aria-label="De ${t.from} a ${t.to}">
             <span class="iata">${t.from}</span>
@@ -72,6 +91,7 @@
             <div class="price">${fmt.format(t.price)}</div>
           </div>
           <span class="seats${low ? " is-low" : ""}">${low ? `Quedan ${t.seats} plazas` : `${t.seats} plazas libres`}</span>
+          <span class="barcode" style="background:${barcode(t.id)}" aria-hidden="true"></span>
           <button class="btn add-btn" data-id="${t.id}" aria-pressed="${added}">
             ${added ? "Añadido" : "Añadir"}
           </button>
@@ -125,10 +145,17 @@
       window.showToast && window.showToast(`${trip.name} quitado de tu viaje`);
     } else {
       state.selected.push(id);
+      justStamped = id;
       window.showToast && window.showToast(`${trip.name} añadido a tu viaje`);
     }
     saveSelected();
+    const hadFocus = document.activeElement && document.activeElement.dataset.id === id;
     render();
+    justStamped = null;
+    if (hadFocus) {
+      const btn = passesEl.querySelector(`.add-btn[data-id="${id}"]`);
+      if (btn) btn.focus();
+    }
   }
 
   /* ---------- Eventos ---------- */

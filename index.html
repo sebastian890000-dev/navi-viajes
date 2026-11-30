@@ -36,7 +36,52 @@
   <main id="contenido">
     <!-- ===== HERO: tablero de salidas ===== -->
     <section class="hero">
+      <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
       <canvas class="snow-canvas" aria-hidden="true"></canvas>
+
+      <div class="plane-fly" aria-hidden="true">
+        <span class="plane-banner">¡Feliz Navidad, viajeros!</span>
+        <svg class="plane-rope" viewBox="0 0 60 20"><path d="M0 10 Q30 2 60 10" fill="none" stroke="#9fb7cc" stroke-width="1.5"/></svg>
+        <svg class="plane" viewBox="0 0 80 40">
+          <path d="M6 22c0-3 4-5 10-5h38l12-9h6l-6 11c4 1 8 2 8 4s-4 3-8 3H16c-6 0-10-1-10-4z" fill="#f4f7fb"/>
+          <path d="M30 17l10-12h6l-4 12zM30 26l10 9h6l-4-9z" fill="#c2223f"/>
+          <circle cx="58" cy="21" r="1.8" fill="#0f1b2d"/><circle cx="52" cy="21" r="1.8" fill="#0f1b2d"/><circle cx="46" cy="21" r="1.8" fill="#0f1b2d"/>
+          <path d="M66 8l6 0" stroke="#e8b54a" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <svg class="hero-landscape" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <symbol id="pine" viewBox="0 0 40 70">
+            <path d="M20 0 34 24H27L38 44H29L40 62H0L11 44H2L13 24H6Z"/>
+            <rect x="17" y="62" width="6" height="8"/>
+          </symbol>
+          <symbol id="house" viewBox="0 0 60 50">
+            <path d="M4 22 30 2l26 20v28H4Z" fill="#1d3352"/>
+            <path d="M0 24 30 0l30 24-4 2L30 6 4 26Z" fill="#f4f7fb"/>
+            <rect class="win" fill="#e8b54a" x="12" y="28" width="10" height="10" rx="1"/>
+            <rect class="win" fill="#e8b54a" x="38" y="28" width="10" height="10" rx="1"/>
+          </symbol>
+        </defs>
+        <path d="M0 120 140 60 250 110 380 40 520 115 640 70 780 120 900 50 1040 110 1180 55 1320 105 1440 70V220H0Z" fill="#2b4a72"/>
+        <path d="M380 40 410 53 395 55 420 70 380 62 350 66 365 55Z M900 50 930 64 912 66 935 80 900 72 872 76 885 64Z M1180 55 1206 67 1192 69 1212 82 1180 75 1156 79 1166 67Z" fill="#dfe8f2" opacity="0.9"/>
+        <path d="M0 150C200 120 360 165 560 140S900 110 1100 140 1340 130 1440 135V220H0Z" fill="#203a5d"/>
+        <g fill="#14321f">
+          <use href="#pine" x="60" y="105" width="34" height="60"/>
+          <use href="#pine" x="92" y="120" width="26" height="46"/>
+          <use href="#pine" x="300" y="112" width="30" height="52"/>
+          <use href="#pine" x="700" y="98" width="36" height="64"/>
+          <use href="#pine" x="740" y="118" width="24" height="44"/>
+          <use href="#pine" x="1080" y="104" width="32" height="56"/>
+          <use href="#pine" x="1370" y="100" width="36" height="62"/>
+          <use href="#pine" x="1340" y="124" width="22" height="40"/>
+        </g>
+        <use href="#house" x="440" y="128" width="56" height="46"/>
+        <use href="#house" x="505" y="138" width="44" height="36"/>
+        <use href="#house" x="1180" y="130" width="52" height="44"/>
+        <path d="M0 185C240 165 480 195 720 180S1200 165 1440 182V220H0Z" fill="#f4f7fb"/>
+      </svg>
+
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1>Esta Navidad, la salida es por la puerta 25</h1>
@@ -45,6 +90,7 @@
             <a class="btn btn-primary" href="productos.html">Ver viajes de diciembre</a>
             <a class="btn btn-ghost" href="contacto.html">Hablar con una asesora</a>
           </div>
+          <p class="hero-hint">Toca el cielo para que nieve más.</p>
         </div>
 
         <div class="board" aria-label="Próximas salidas de Navidad">
@@ -71,6 +117,25 @@
           <div><strong data-unit="horas">0</strong><span>horas</span></div>
           <div><strong data-unit="min">0</strong><span>minutos</span></div>
           <div><strong data-unit="seg">0</strong><span>segundos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Calendario de adviento viajero ===== -->
+    <section class="section advent-section" aria-labelledby="adviento-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="adviento-titulo">Calendario de adviento viajero</h2>
+          <p id="advent-note">Abre una puerta cada día de diciembre: hay consejos para el viaje y descuentos que puedes usar al reservar.</p>
+        </div>
+        <div class="advent-layout">
+          <div class="advent" id="advent"></div>
+          <div class="advent-reveal" id="advent-reveal" aria-live="polite">
+            <div class="reveal-tag" id="reveal-tag">24 puertas</div>
+            <h3 id="reveal-title">Elige una puerta</h3>
+            <p id="reveal-text">Detrás de cada número hay una sorpresa para tu viaje de Navidad.</p>
+            <code class="reveal-code" id="reveal-code" hidden></code>
+          </div>
         </div>
       </div>
     </section>

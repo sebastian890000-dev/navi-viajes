@@ -47,6 +47,7 @@
     n = Math.min(MAX, Math.max(MIN, n));
     out.textContent = n;
     hidden.value = n;
+    document.getElementById("viajeros-label").textContent = n === 1 ? "persona" : "personas";
     stepBtns.forEach((b) => {
       const step = Number(b.dataset.step);
       b.disabled = (step < 0 && n <= MIN) || (step > 0 && n >= MAX);
@@ -108,7 +109,8 @@
 
     const btn = form.querySelector(".submit");
     btn.disabled = true;
-    btn.textContent = "Enviando…";
+    btn.textContent = "Echando al buzón…";
+    form.classList.add("is-sending");
 
     setTimeout(() => {
       const name = form.elements.nombre.value.trim().split(" ")[0];
@@ -120,8 +122,8 @@
       success.focus();
       try { localStorage.removeItem("navi-mi-viaje"); } catch (err) { /* sin almacenamiento */ }
       btn.disabled = false;
-      btn.textContent = "Enviar solicitud";
-    }, 900);
+      btn.textContent = "Enviar postal";
+    }, 1150);
   });
 
   document.getElementById("reset-form").addEventListener("click", () => {
@@ -130,6 +132,7 @@
     msgCount.textContent = "0";
     form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
     success.hidden = true;
+    form.classList.remove("is-sending");
     form.hidden = false;
     form.elements.nombre.focus();
   });
