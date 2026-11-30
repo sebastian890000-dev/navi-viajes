@@ -1,0 +1,183 @@
+/* ==========================================================
+   Navi Viajes — contacto
+   ========================================================== */
+.contact { padding: 56px 0 88px; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ---------- Formulario ---------- */
+.contact-form,
+.form-success {
+  background: #fff;
+  border-radius: var(--radius-l);
+  padding: clamp(24px, 4vw, 44px);
+  box-shadow: 0 1px 0 #dfe6ee, 0 20px 40px -24px rgba(15, 27, 45, 0.3);
+}
+.contact-form h2 { font-size: 2rem; }
+
+.selected-trips {
+  background: #eef5f2;
+  border-left: 4px solid var(--pine);
+  border-radius: var(--radius-s);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+.selected-trips ul { margin: 6px 0 0; padding-left: 18px; font-weight: 600; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+.field { margin: 0 0 18px; border: 0; padding: 0; min-width: 0; }
+.field label,
+.field legend {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  padding: 0;
+}
+.optional { font-weight: 400; color: var(--muted); }
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font: 400 1rem var(--font-body);
+  color: var(--ink);
+  padding: 12px 14px;
+  border: 1.5px solid #cfd9e3;
+  border-radius: 10px;
+  background: #fbfcfe;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field textarea { resize: vertical; min-height: 120px; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px rgba(30, 91, 71, 0.18);
+}
+.field input[aria-invalid="true"] {
+  border-color: var(--berry);
+  box-shadow: 0 0 0 3px rgba(194, 34, 63, 0.12);
+}
+.error {
+  color: var(--berry);
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin: 6px 0 0;
+  min-height: 0;
+}
+.error:empty { display: none; }
+.hint { color: var(--muted); font-size: 0.85rem; margin: 6px 0 0; text-align: right; max-width: none; }
+
+/* Selector de viajeros */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #cfd9e3;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fbfcfe;
+}
+.stepper button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--ink);
+}
+.stepper button:hover { background: #eef2f6; }
+.stepper button:disabled { color: #b5c1cd; cursor: not-allowed; background: transparent; }
+.stepper output {
+  min-width: 44px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--pine); flex-shrink: 0; }
+
+.submit { margin-top: 24px; }
+.submit[disabled] { opacity: 0.7; cursor: progress; }
+
+/* ---------- Éxito ---------- */
+.form-success { text-align: center; }
+.form-success svg { width: 64px; height: 64px; margin: 0 auto 16px; }
+.form-success p { margin-inline: auto; }
+.form-success .btn-ghost { color: var(--pine); }
+.form-success .btn-ghost:hover { background: #eef5f2; }
+
+/* ---------- Info lateral ---------- */
+.contact-info {
+  background: var(--pine);
+  color: var(--snow);
+  border-radius: var(--radius-l);
+  padding: 32px;
+}
+.info-block + .info-block {
+  border-top: 1px solid rgba(244, 247, 251, 0.2);
+  margin-top: 22px;
+  padding-top: 22px;
+}
+.info-block h3 { color: var(--gold); font-size: 1.3rem; margin-bottom: 6px; }
+.info-block p { margin: 0; color: rgba(244, 247, 251, 0.85); }
+.info-block a { color: var(--snow); font-weight: 600; }
+
+/* ---------- FAQ ---------- */
+.faq { background: #e9eff5; padding: clamp(64px, 8vw, 100px) 0; }
+.faq-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 40px;
+}
+.faq-list details {
+  border-bottom: 1px solid #cfd9e3;
+  padding: 18px 0;
+}
+.faq-list summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1rem;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "+";
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--berry);
+  transition: transform 0.25s;
+}
+.faq-list details[open] summary::after { transform: rotate(45deg); }
+.faq-list details p { margin: 12px 0 0; color: var(--muted); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .contact-grid, .faq-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .field-row { grid-template-columns: 1fr; }
+  .submit { width: 100%; justify-content: center; }
+}
