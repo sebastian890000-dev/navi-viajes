@@ -285,4 +285,4 @@
 .trip-item-price small { display: block; font-weight: 500; color: var(--frost); font-size: 0.8rem; }
 .trip-sums { display: flex; flex-direction: column; align-items: flex-end; }
 .trip-sums small { color: var(--frost); font-weight: 600; font-size: 0.95rem; }
-.tc-note { color: var(--frost); font-size: 0.8rem; margin: 0 0 14px; }
+.tc-note { color: var(--frost); font-size: 0.8rem; margin: 14px 0; }
