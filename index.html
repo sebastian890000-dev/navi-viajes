@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navi Viajes · Viajes de Navidad</title>
+  <meta name="description" content="Viajes de Navidad: mercados navideños, Laponia, auroras boreales y Nochevieja en las mejores ciudades.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#e8b54a" stroke-width="2" stroke-linecap="round" fill="none"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13"/><path d="M12.5 5.5 16 8l3.5-2.5M12.5 26.5 16 24l3.5 2.5"/></g></svg>
+        Navi Viajes
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="menu" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="productos.html">Viajes</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ===== HERO: tablero de salidas ===== -->
+    <section class="hero">
+      <canvas class="snow-canvas" aria-hidden="true"></canvas>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Esta Navidad, la salida es por la puerta 25</h1>
+          <p class="lead">Mercados con olor a canela, noches de aurora en Laponia y una Nochevieja que recordarás todo el año. Te organizamos el viaje entero: vuelos, hotel y planes.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="productos.html">Ver viajes de diciembre</a>
+            <a class="btn btn-ghost" href="contacto.html">Hablar con una asesora</a>
+          </div>
+        </div>
+
+        <div class="board" aria-label="Próximas salidas de Navidad">
+          <div class="board-head">
+            <span>Salidas</span>
+            <span class="board-clock" id="board-clock">--:--</span>
+          </div>
+          <table class="board-table">
+            <thead>
+              <tr><th scope="col">Hora</th><th scope="col">Destino</th><th scope="col">Puerta</th><th scope="col">Estado</th></tr>
+            </thead>
+            <tbody id="board-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Cuenta atrás ===== -->
+    <section class="countdown-band" aria-labelledby="cuenta-titulo">
+      <div class="wrap countdown-inner">
+        <h2 id="cuenta-titulo">Faltan para Nochebuena</h2>
+        <div class="countdown" id="countdown" role="timer" aria-live="off">
+          <div><strong data-unit="dias">0</strong><span>días</span></div>
+          <div><strong data-unit="horas">0</strong><span>horas</span></div>
+          <div><strong data-unit="min">0</strong><span>minutos</span></div>
+          <div><strong data-unit="seg">0</strong><span>segundos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Destinos destacados ===== -->
+    <section class="section" aria-labelledby="destinos-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="destinos-titulo">Cuatro maneras de pasar diciembre</h2>
+          <p>Elige cómo quieres vivir las fiestas y te enseñamos los viajes que encajan.</p>
+        </div>
+        <div class="moods">
+          <a class="mood mood-markets" href="productos.html?tipo=mercados">
+            <h3>Mercados navideños</h3>
+            <p>Viena, Estrasburgo, Núremberg y Praga entre luces, vino caliente y artesanía.</p>
+            <span class="mood-link">Ver 3 viajes</span>
+          </a>
+          <a class="mood mood-snow" href="productos.html?tipo=nieve">
+            <h3>Nieve y auroras</h3>
+            <p>Laponia, Tromsø e Islandia: trineos de huskies y cielos verdes.</p>
+            <span class="mood-link">Ver 3 viajes</span>
+          </a>
+          <a class="mood mood-city" href="productos.html?tipo=ciudad">
+            <h3>Nochevieja en la ciudad</h3>
+            <p>Fuegos sobre el Támesis, el Sena o Times Square.</p>
+            <span class="mood-link">Ver 2 viajes</span>
+          </a>
+          <a class="mood mood-sun" href="productos.html?tipo=sol">
+            <h3>Navidad con sol</h3>
+            <p>Cenar el 24 en la playa: Canarias, Cancún y Río.</p>
+            <span class="mood-link">Ver 2 viajes</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Cómo funciona (secuencia real) ===== -->
+    <section class="section section-pine" aria-labelledby="pasos-titulo">
+      <div class="wrap">
+        <h2 id="pasos-titulo">De la idea al aeropuerto en tres pasos</h2>
+        <ol class="steps">
+          <li>
+            <h3>Eliges el viaje</h3>
+            <p>Filtra por tipo de plan y presupuesto. Todos los precios incluyen vuelo y hotel.</p>
+          </li>
+          <li>
+            <h3>Reservas con 50&nbsp;€</h3>
+            <p>Bloqueas plaza con una señal y pagas el resto hasta 15 días antes de salir.</p>
+          </li>
+          <li>
+            <h3>Recibes tu pase</h3>
+            <p>Billetes, vales y una guía con los mercados y planes de cada día, en tu móvil.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Testimonio ===== -->
+    <section class="section" aria-label="Opinión de un cliente">
+      <div class="wrap quote-wrap">
+        <figure class="quote">
+          <blockquote>
+            <p>Vimos la aurora la segunda noche, justo cuando el guía dijo que hoy no tocaba. Los niños aún hablan de los huskies.</p>
+          </blockquote>
+          <figcaption>Lucía M., viajó a Rovaniemi en diciembre de 2025</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== CTA final ===== -->
+    <section class="cta-band">
+      <div class="wrap cta-inner">
+        <h2>Quedan pocas plazas para el puente de diciembre</h2>
+        <a class="btn btn-primary" href="productos.html">Reservar mi viaje</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">Navi Viajes</a>
+          <p>Viajes de Navidad organizados de principio a fin desde 2012.</p>
+        </div>
+        <div>
+          <h4>Explorar</h4>
+          <ul>
+            <li><a href="productos.html">Todos los viajes</a></li>
+            <li><a href="productos.html?tipo=mercados">Mercados navideños</a></li>
+            <li><a href="productos.html?tipo=nieve">Nieve y auroras</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ayuda</h4>
+          <ul>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="contacto.html#faq">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span data-year></span> Navi Viajes. Proyecto de ejemplo.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
