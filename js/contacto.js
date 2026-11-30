@@ -15,6 +15,13 @@
     scl: "Año Nuevo en Valparaíso",
     ctg: "Cartagena de Indias",
     mvd: "Punta del Este",
+    uyuni: "Salar de Uyuni",
+    titicaca: "Lago Titicaca e Isla del Sol",
+    lapaz: "La Paz desde el teleférico",
+    sucre: "Sucre, la Ciudad Blanca",
+    samaipata: "Samaipata y El Fuerte",
+    madidi: "Parque Madidi",
+    potosi: "Potosí",
   };
 
   const form = document.getElementById("contact-form");

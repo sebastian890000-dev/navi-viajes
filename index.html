@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/globo.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -140,6 +141,29 @@
       </div>
     </section>
 
+    <!-- ===== Globo 3D: del Polo Norte a Bolivia ===== -->
+    <section class="globe-section" aria-labelledby="globo-titulo">
+      <div class="wrap globe-grid">
+        <div class="globe-copy">
+          <h2 id="globo-titulo">Del Polo Norte a Bolivia</h2>
+          <p>Papá Noel tiene una parada secreta en Bolivia. Pulsa el botón, sigue su trineo por el cielo y descubre dónde aterriza.</p>
+          <button class="btn btn-primary" id="globe-go" type="button">Llévame a Bolivia</button>
+          <p class="globe-status" id="globe-status" aria-live="polite">Arrastra el planeta para girarlo.</p>
+
+          <article class="globe-card" id="globe-card" hidden>
+            <h3 data-name></h3>
+            <p data-text></p>
+            <dl>
+              <div><dt>Escapada</dt><dd data-days></dd></div>
+              <div><dt>Desde</dt><dd><span data-price></span> <small data-price-bob></small></dd></div>
+            </dl>
+            <a class="btn btn-ghost" data-link href="contacto.html">Quiero ir</a>
+          </article>
+        </div>
+        <div class="globe-stage" id="globe-stage" role="img" aria-label="Globo terráqueo en 3D cubierto de nieve. Un trineo de luz vuela desde el Polo Norte hasta un lugar de Bolivia."></div>
+      </div>
+    </section>
+
     <!-- ===== Destinos destacados ===== -->
     <section class="section" aria-labelledby="destinos-titulo">
       <div class="wrap">
@@ -243,5 +267,14 @@
 
   <script src="js/main.js"></script>
   <script src="js/home.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="js/globo.js"></script>
 </body>
 </html>
