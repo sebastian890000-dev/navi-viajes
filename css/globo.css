@@ -1,0 +1,99 @@
+/* ==========================================================
+   Navi Viajes — globo 3D: del Polo Norte a Bolivia
+   ========================================================== */
+.globe-section {
+  position: relative;
+  overflow: hidden;
+  color: var(--snow);
+  padding: clamp(64px, 8vw, 104px) 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 70% 50%, rgba(58, 123, 213, 0.22), transparent 70%),
+    radial-gradient(circle at 15% 85%, rgba(194, 34, 63, 0.18), transparent 40%),
+    #0a1422;
+}
+/* cielo estrellado de fondo */
+.globe-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 30% 70%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 55% 15%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 85%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 45% 90%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 60%, #fff, transparent),
+    radial-gradient(1px 1px at 20% 45%, #fff, transparent);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.globe-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) 1.2fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.globe-copy h2 { max-width: 12ch; }
+.globe-copy > p { color: var(--frost); font-size: 1.1rem; }
+.globe-status { font-size: 0.9rem; margin-top: 14px; min-height: 1.5em; }
+
+.globe-stage {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(100%, 620px);
+  margin-inline: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.globe-stage:active { cursor: grabbing; }
+.globe-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 1s ease, transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.globe-stage.is-ready canvas { opacity: 1; transform: none; }
+
+/* Mientras carga, un planeta de relleno */
+.globe-stage::before {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3a6ea5, #12304f 70%);
+  box-shadow: 0 0 80px rgba(140, 200, 255, 0.25);
+  transition: opacity 0.8s;
+}
+.globe-stage.is-ready::before { opacity: 0; }
+.globe-stage.is-fallback { cursor: auto; }
+
+/* Tarjeta del destino */
+.globe-card {
+  margin-top: 24px;
+  background: rgba(244, 247, 251, 0.06);
+  border: 1px solid rgba(232, 181, 74, 0.4);
+  border-radius: var(--radius-m);
+  padding: 22px 24px;
+  backdrop-filter: blur(6px);
+  animation: card-land 0.6s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.globe-card h3 { color: var(--gold); font-size: 1.6rem; margin-bottom: 8px; }
+.globe-card p { color: rgba(244, 247, 251, 0.85); font-size: 1rem; }
+.globe-card dl { display: flex; gap: 28px; margin: 0 0 18px; }
+.globe-card dt { color: var(--frost); font-size: 0.8rem; }
+.globe-card dd { margin: 0; font-weight: 600; }
+.globe-card dd small { color: var(--frost); font-weight: 500; }
+@keyframes card-land {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .globe-grid { grid-template-columns: 1fr; }
+  .globe-stage { order: -1; max-width: 520px; margin-inline: auto; }
+}
